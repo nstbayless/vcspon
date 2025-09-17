@@ -1,7 +1,9 @@
     SEG.U wram
     ORG $80
 
+; increments every frame
 TIMER ds 1
+
 ITERATOR ds 1
 WORD_A ds 2
 WORD_B ds 2
@@ -14,17 +16,17 @@ RNGSEED ds 2
 
 ; this is an absolute value for cursor y
 ; also, bit 6 is set if the game is over.
-CURY0 ds 1
+CURY0 ds 2
 
 ; during main rendering, this decrements once per row
 TCURY0 ds 1
 
 ; board column position
-CURX0 ds 1
+CURX0 ds 2
 
 ; input
 DAS ds 1
-PREVINPUT ds 1
+PREVINPUT ds 2
 GRAVROW ds 1 ; ranges 1-(ROWS-1)
 DECTIMERROW ds 1
 CHECK_QUEUE_C ds 1
@@ -43,5 +45,12 @@ TOPOUT_DELAYED ds 1
     if BASIC_SOUND
 SOUNDVOL ds 1
     endif
+
+; true if right player is in the game
+P2_JOINED ds 1
+
+; input for this frame
+RAWINPUT ds 1
+CURRENT_PLAYER ds 1
     
 RESERVED_ZERO ; always 0

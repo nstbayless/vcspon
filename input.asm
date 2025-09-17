@@ -1,18 +1,46 @@
 ; this file is an inline routine which checks player input during the kernel.
 
 DoInput
+    ldx #$0
+    ldy SWCHA
+    sty RAWINPUT
     
-    ; read input: bit 7 is button pressed, bits 3, 4, 5, 6 are direction
-    lda INPT4 ; read button
+    lda P2_JOINED
+    beq CheckPlayerJoin
+    
+    and TIMER
+    beq InputP1
+    
+InputP2:
+    tya
     asl
-    lda SWCHA ; read directional inputs
+    asl
+    asl
+    asl
+    sta RAWINPUT
+    inx ; indicates p2
+    bpl combined_input
+    
+CheckPlayerJoin:
+    bit INPT5
+    bmi InputP1
+PlayerJoin:
+    inc P2_JOINED
+
+InputP1:
+combined_input:
+    stx CURRENT_PLAYER
+    ; read input: bit 7 is button pressed, bits 3, 4, 5, 6 are direction
+    lda INPT4,x ; read button
+    asl
+    lda RAWINPUT ; read directional inputs
     ror
-    tay
+    tay ; (used only in DontSwap route)
     eor #$FF
-    tax
+    sta RAWINPUT
         
 ProcessButtonPress
-    and PREVINPUT
+    and PREVINPUT,x
     ;sta WSYNC  ; ---------------------------------
     bpl DontSwap
 
@@ -21,7 +49,7 @@ SwapBlocks:
     lda #$C
     sta PLAYER_COLOUR
     if BASIC_SOUND
-        ldx SOUNDVOL
+        ldy SOUNDVOL
         bne .noswapsound
         sta AUDF0+$40
         sta AUDC0
@@ -30,8 +58,11 @@ SwapBlocks:
 .noswapsound
     endif
     ; SWAP HERE
-    ldx CURX0
-    stx PREVINPUT ; this actually just sets the relevant bits of previnput to 0
+    
+    ; this actually just sets the relevant bits of previnput to 0
+    txa
+    sta PREVINPUT,x
+    
     lda CURY0
                         jsr JSR_GetBlockValue_XA
                         sta VAR2
@@ -74,22 +105,22 @@ DontSwapPLA3
     bne InputEnd ; guaranteed
     
 ExecuteDas
-    stx VAR1
+    sta VAR1
     ldy #(DAS_INITIAL - DAS_INTERVAL)
     bne DoneDasSty ; guaranteed
     
 DontSwap
 DoDAS
-    txa ; a <- raw input
+    lda RAWINPUT
     and #$78
-    tax
-    and PREVINPUT
+    sta VAR2
+    and PREVINPUT,x
     sta VAR1 ; pressed this frame
-    sty PREVINPUT
+    sty PREVINPUT,x
     
 AdjustDASTimer
     ldy DAS
-    txa
+    lda VAR2
     bne dontResetDAS
     ldy #0
 dontResetDAS

@@ -75,10 +75,17 @@ clean_loop
     lda #$05 + 2*THICCURSOR
     sta NUSIZ0
     sta GRAVROW ; just need to set this to any value between 1 and ROWS inclusive
+    
+    ; set cursor position (timing)
     lda #$7
     sta NUSIZ1
-    sleep DISPMARGIN-11 ; [UNUSED]
+    sleep DISPMARGIN-11+(3*INIT_CURX0) ; [UNUSED]
     sta RESP0
+    
+    ; set memory's cursor pos
+    sta CURY0
+    lda #INIT_CURX0
+    sta CURX0
     
     ;lda #$70
     sta WSYNC

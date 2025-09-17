@@ -1,5 +1,6 @@
 ; enable/disable these with 0s and 1s.
 THICCURSOR = 1
+INIT_CURX0 = 2
 FLICKER = 0
 LINEOP_WRITE_INDIRECT_ACCESS = 1
 GRAVITY = 1
