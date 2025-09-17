@@ -40,6 +40,19 @@ RandomizeBottomRowHelper
 
     include "display_routines.asm"
 
+; A: sprite position on board
+; clobbers: X
+RespDynamic:
+    asl
+    tax
+    lda #RESP0
+    sta SPINWAIT_W+13,x
+    sta WSYNC
+    jsr SPINWAIT_R
+    lda #$85
+    sta SPINWAIT_W+13,x
+    rts
+
 ; main / Entrypoint
 Reset
     inc $F1
@@ -68,6 +81,16 @@ clean_loop
         bne clean_loop
     endif
     
+    ; initialize spin loop routine
+    ldx #SPININSTRC
+    lda #$85 ; sta command
+init_spin_loop
+    dex
+    sta SPINWAIT_W,x
+    bne init_spin_loop
+    lda #$60 ; RTS
+    sta SPINWAIT_W+SPININSTRC-1
+    
     sta WSYNC
     lda #$0F
     sta COLUPF
@@ -79,20 +102,19 @@ clean_loop
     ; set cursor position (timing)
     lda #$7
     sta NUSIZ1
-    sleep DISPMARGIN-11+(3*INIT_CURX0) ; [UNUSED]
-    sta RESP0
     
     ; set memory's cursor pos
     sta CURY0
     lda #INIT_CURX0
+    
     sta CURX0
+    jsr RespDynamic
     
     ;lda #$70
     sta WSYNC
     SLEEP 3; [UNUSED]
     lda #$F0 - THICCURSOR*$80
     sta HMP0
-    sta HMOVE
     
     ;lda #$0
     ;sta HMP1
@@ -192,10 +214,11 @@ StartOfFrame:
     ; set current player to draw
     ldx NEXTPC
     stx CURPC
-    lda CURX0,x
-    sta CURXC
     lda CURY0,x
     sta CURYC
+    lda CURX0,x
+    sta CURXC
+    jsr RespDynamic
     
     ; set player colour
     ldx PLAYER_COLOUR

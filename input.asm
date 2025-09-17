@@ -175,8 +175,6 @@ VerticalMovement
     
 DownMovement
     asl VAR1
-    sta WSYNC  ; ---------------------------------
-    sta HMOVE  ; 1/3
     
     bpl _skip_movedown
     if CURSOR_ALLOWED_IN_INCOMING_ROW
@@ -201,9 +199,6 @@ _skip_movedown
 UpMovement
     asl VAR1
     
-    sta WSYNC  ; ---------------------------------
-    sta HMOVE ; 2/3
-    
     bpl ._skip_moveup
     dey
     bpl ._skip_moveup
@@ -211,8 +206,5 @@ UpMovement
 ._skip_moveup
 
     sty CURY0,x
-
-    sta WSYNC
-    stx HMOVE ; 3/3
 
 InputEnd:
