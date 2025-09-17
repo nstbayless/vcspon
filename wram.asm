@@ -16,16 +16,16 @@ RNGSEED ds 2
 
 ; this is an absolute value for cursor y
 ; also, bit 6 is set if the game is over.
-CURY0 ds 2
+CURY0 ds 1
 
 ; during main rendering, this decrements once per row
 TCURY0 ds 1
 
 ; board column position
-CURX0 ds 2
+CURX0 ds 1
 
 ; input
-DAS ds 1
+DAS ds 2
 PREVINPUT ds 2
 GRAVROW ds 1 ; ranges 1-(ROWS-1)
 DECTIMERROW ds 1

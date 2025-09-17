@@ -119,16 +119,21 @@ DoDAS
     sty PREVINPUT,x
     
 AdjustDASTimer
-    ldy DAS
+    ldy DAS,x
     lda VAR2
     bne dontResetDAS
     ldy #0
 dontResetDAS
     cpy #DAS_INITIAL
     bge ExecuteDas
-    iny
+    pha
+        iny
+        tya
+        adc P2_JOINED ; have to DAS twice as fast in 2p mode to compensate
+        tay
+    pla
 DoneDasSty
-    sty DAS
+    sty DAS,x
 DoneDas
 
 HorizontalMovement
