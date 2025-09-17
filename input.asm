@@ -26,6 +26,10 @@ CheckPlayerJoin:
     bmi InputP1
 PlayerJoin:
     inc P2_JOINED
+    lda CURX0
+    sta CURX0P2
+    lda CURY0
+    sta CURY0P2
 
 InputP1:
 combined_input:
@@ -63,35 +67,39 @@ SwapBlocks:
     txa
     sta PREVINPUT,x
     
-    lda CURY0
+    lda CURX0,x
+    sta VAR3
+    lda CURY0,x
+    sta VAR4
+    ldx VAR3
                         jsr JSR_GetBlockValue_XA
                         sta VAR2
                         cmp #$8
                         bge DontSwapPLA4
                         
-                        ldx CURX0
+                        ldx VAR3
                         inx
-                    lda CURY0
+                    lda VAR4
                     jsr JSR_GetBlockValue_XA
                     
                     cmp #$8
                     bge DontSwapPLA3
                     
                     tay
-                lda CURY0
-                ldx CURX0
+                lda VAR4
+                ldx VAR3
                 jsr JSR_SetBlockValue_XA_Y
                 
-                ldx CURX0
+                ldx VAR3
                 ldy VAR2
                 inx
-            lda CURY0
+            lda VAR4
             jsr JSR_SetBlockValue_XA_Y
-        lda CURY0
-        ldx CURX0
+        lda VAR4
+        ldx VAR3
         jsr JSR_AddBlockToQueue
-    lda CURY0
-    ldx CURX0
+    lda VAR4
+    ldx VAR3
     inx
     jsr JSR_AddBlockToQueue
     jmp InputEnd
