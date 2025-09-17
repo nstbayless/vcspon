@@ -189,6 +189,14 @@ StartOfFrame:
         inc TIMER
     endif
     
+    ; set current player to draw
+    ldx NEXTPC
+    stx CURPC
+    lda CURX0,x
+    sta CURXC
+    lda CURY0,x
+    sta CURYC
+    
     ; set player colour
     ldx PLAYER_COLOUR
     beq _noDecPlayerColour
@@ -297,7 +305,7 @@ DoNotThrottle
     ENDIF
     
 PreRender
-    ldx CURY0
+    ldx CURYC
     inx
     stx TCURY0
     lda P1_STROBE_POSITION
@@ -620,7 +628,11 @@ TopOut:
 TopoutProper
     lda #$49
     sta COLUPF
+    
+    ; set bit 6 of cursors to indicate game over
     sta CURY0
+    sta CURY1
+    
     if BASIC_SOUND
         sta AUDF0 ; adjust frequency of final tone
     endif
@@ -677,11 +689,17 @@ PseudoKernelWait
     lda #53
     sta TIM64T
     sta WSYNC
+    dec CURYC
 _DecCursorY
     dec CURY0
     bpl _NoIncCursorY
     inc CURY0
 _NoIncCursorY
+_DecCursorY2
+    dec CURY1
+    bpl _NoIncCursorY2
+    inc CURY1
+_NoIncCursorY2
     lda #$0
     sta WSYNC
     sta VSYNC

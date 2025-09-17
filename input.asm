@@ -27,13 +27,13 @@ CheckPlayerJoin:
 PlayerJoin:
     inc P2_JOINED
     lda CURX0
-    sta CURX0P2
+    sta CURX1
     lda CURY0
-    sta CURY0P2
+    sta CURY1
 
 InputP1:
 combined_input:
-    stx CURRENT_PLAYER
+    stx NEXTPC
     ; read input: bit 7 is button pressed, bits 3, 4, 5, 6 are direction
     lda INPT4,x ; read button
     asl
@@ -171,7 +171,7 @@ LeftMovement
     sta CURX0,x
 
 VerticalMovement
-    ldx CURY0
+    ldy CURY0,x
     
 DownMovement
     asl VAR1
@@ -180,20 +180,20 @@ DownMovement
     
     bpl _skip_movedown
     if CURSOR_ALLOWED_IN_INCOMING_ROW
-        cpx #ROWS-1
+        cpy #ROWS-1
         beq _skip_movedown
-        inx
+        iny
     else
-        cpx #ROWS-2
+        cpy #ROWS-2
         blt _yes_movedown
-        cpx #ROWS-1
+        cpy #ROWS-1
         bge _skip_movedown
         
         lda SHIFTY
         bne _skip_movedown
         
 _yes_movedown
-        inx
+        iny
     endif
     
 _skip_movedown
@@ -205,14 +205,14 @@ UpMovement
     sta HMOVE ; 2/3
     
     bpl ._skip_moveup
-    dex
+    dey
     bpl ._skip_moveup
-    inx
+    iny
 ._skip_moveup
 
-    stx CURY0
+    sty CURY0,x
 
-    stx WSYNC
+    sta WSYNC
     stx HMOVE ; 3/3
 
 InputEnd:
