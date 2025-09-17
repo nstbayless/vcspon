@@ -134,25 +134,23 @@ AdjustDASTimer
 dontResetDAS
     cpy #DAS_INITIAL
     bge ExecuteDas
-    pha
-        iny
-        tya
-        adc P2_JOINED ; have to DAS twice as fast in 2p mode to compensate
-        tay
-    pla
+    iny
+    tya
+    adc P2_JOINED ; have to DAS twice as fast in 2p mode to compensate
+    tay
 DoneDasSty
     sty DAS,x
 DoneDas
 
 HorizontalMovement
-    ldx CURX0
+    lda CURX0,x
 
 RightMovement
     asl VAR1
     bpl ._skip_moveright
-    cpx #WIDTH-2
+    cmp #WIDTH-2
     bcs ._skip_moveright
-    inx
+    adc #1
     asl VAR1
     ldy #$D0 ; -3 clocks
     bne .endmoveleft ; guaranteed
@@ -162,15 +160,15 @@ LeftMovement
     
     asl VAR1
     bpl ._skip_moveleft
-    txa
+    cmp #$00
     beq ._skip_moveleft
-    dex
+    sbc #1
     ldy #$30 ; +3 clocks direction 
 .endmoveleft
     sty HMP0
     
 ._skip_moveleft
-    stx CURX0
+    sta CURX0,x
 
 VerticalMovement
     ldx CURY0
