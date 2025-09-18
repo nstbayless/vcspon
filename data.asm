@@ -149,3 +149,7 @@ DigitElements
     hex 07
     hex 05
     hex 05
+    
+PlayerColors
+    hex 0F
+    hex 8F

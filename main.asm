@@ -236,8 +236,9 @@ _noDecPlayer2Colour:
     txa
     ldx CURPC
     lda PLAYER_COLOUR,x
+    
     eor #$FF
-    adc #$0F
+    adc PlayerColors,x
     sta COLUP0
     
 StrobeExplosion:
