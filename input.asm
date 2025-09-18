@@ -51,7 +51,7 @@ ProcessButtonPress
 SwapBlocks:
     ; set player colour
     lda #$C
-    sta PLAYER_COLOUR
+    sta PLAYER_COLOUR,x
     if BASIC_SOUND
         ldy SOUNDVOL
         bne .noswapsound
@@ -108,8 +108,9 @@ DontSwapPLA4
 DontSwapPLA3
     lda #$10
     ; warning yellow if player tries to swap invalid
-    adc PLAYER_COLOUR
-    sta PLAYER_COLOUR
+    ldx NEXTPC
+    adc PLAYER_COLOUR,x
+    sta PLAYER_COLOUR,x
     bne InputEnd ; guaranteed
     
 ExecuteDas

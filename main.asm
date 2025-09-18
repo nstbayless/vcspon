@@ -225,9 +225,17 @@ StartOfFrame:
     beq _noDecPlayerColour
     dex
     stx PLAYER_COLOUR
-    
+
 _noDecPlayerColour:
+    ldx PLAYER2_COLOUR
+    beq _noDecPlayer2Colour
+    dex
+    stx PLAYER2_COLOUR
+    
+_noDecPlayer2Colour:
     txa
+    ldx CURPC
+    lda PLAYER_COLOUR,x
     eor #$FF
     adc #$0F
     sta COLUP0
