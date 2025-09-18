@@ -607,7 +607,13 @@ RowTimer_OnExplosion:
     bvc notfaster
     inx
 notfaster
-    lda LevelExplosionAddTime,X
+    lda P2_JOINED
+    php
+        lda LevelExplosionAddTime,x
+    plp
+    beq skipdiv2
+    lsr
+skipdiv2:
     adc ROW_TIMER
     bcs _rowmax
     
